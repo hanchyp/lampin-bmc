@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/*
+  LAMPIN design system — "Hangat & ramah"
+  Referensi arah: merek popok modern (Coterie, Kudos, Esembly) + identitas LAMPIN
+  (wordmark Fredoka, tunas, garis bergelombang kuning, jahitan, maskot Si Pin).
+*/
+
+@theme inline {
+  --font-display: var(--font-fredoka), "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  /* Warna merek */
+  --color-forest: #1F5C46;        /* hijau utama */
+  --color-forest-deep: #123A2C;   /* teks judul / latar gelap */
+  --color-leaf: #2F7A5C;          /* hover */
+  --color-mint: #8DBF98;          /* aksen lembut */
+  --color-sprout: #6DBA82;        /* tunas */
+  --color-mint-soft: #E3F0E3;     /* latar blok hijau muda */
+  --color-cream: #F7F1E6;         /* latar halaman */
+  --color-cream-deep: #EFE6D4;    /* latar blok krem lebih tua */
+  --color-paper: #FFFDF8;         /* kartu */
+  --color-sun: #E8A93A;           /* kuning garis logo */
+  --color-sun-soft: #FCEFD2;
+  --color-blush: #F2A7A0;         /* pipi Si Pin */
+  --color-blush-soft: #FBE4E0;
+  --color-sky-soft: #E2EEF0;      /* untuk tahap cuci/higienis */
+  --color-ink: #17352B;
+  --color-ink-soft: #4D6359;
+  --color-line: #E4DACA;
+
+  --radius-blob: 2rem;
+  --shadow-pop: 0 4px 0 0 #123A2C;
+  --shadow-soft: 0 18px 40px -18px rgba(18, 58, 44, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--color-sun-soft);
+  color: var(--color-forest-deep);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Motif jahitan (garis putus-putus seperti benang) */
+.stitch {
+  position: relative;
+}
+.stitch::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed currentColor;
+  border-radius: inherit;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* Garis bergelombang kuning ala logo untuk menyorot kata */
+.wavy {
+  text-decoration: underline wavy var(--color-sun);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+  text-decoration-skip-ink: none;
+}
+
+/* Tombol "pop" dengan bayangan padat */
+.btn-pop {
+  box-shadow: var(--shadow-pop);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 160ms ease;
+}
+.btn-pop:hover { transform: translateY(-2px); box-shadow: 0 6px 0 0 #123A2C; }
+.btn-pop:active { transform: translateY(3px); box-shadow: 0 1px 0 0 #123A2C; }
+
+/* Pita berjalan */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 32s linear infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+.animate-float { animation: float-y 5s ease-in-out infinite; }
+
+/* Slider rentang */
+input[type="range"].lampin-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].lampin-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-mint-soft);
+  border: 2px solid var(--color-forest-deep);
+}
+input[type="range"].lampin-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 999px;
+  background: var(--color-sun);
+  border: 3px solid var(--color-forest-deep);
+}
+input[type="range"].lampin-range::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-mint-soft);
+  border: 2px solid var(--color-forest-deep);
+}
+input[type="range"].lampin-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-sun);
+  border: 3px solid var(--color-forest-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Intro / pemuat aset ---------- */
+.intro-done .intro-overlay { display: none; }
+.intro-paper {
+  background-image:
+    linear-gradient(to right, rgba(31, 92, 70, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 92, 70, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.intro-overlay {
+  transition: transform 1000ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.intro-leave { transform: translateY(calc(-100% - 5rem)); }
+.intro-leave .intro-content { opacity: 0; transform: translateY(-40px); transition: opacity 400ms ease, transform 600ms ease; }
+
+@keyframes intro-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.intro-pop { animation: intro-pop 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes intro-rise {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+.intro-rise { animation: intro-rise 900ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+/* Tailwind v4 memakai properti `translate`/`rotate` terpisah, jadi tidak bentrok dengan transform di sini */
+
+@keyframes intro-hop {
+  0% { transform: none; }
+  40% { transform: translateY(-22%); }
+  100% { transform: none; }
+}
+.intro-hop { animation: intro-hop 600ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay { transition: opacity 250ms ease; }
+  .intro-leave { transform: none; opacity: 0; }
+}
