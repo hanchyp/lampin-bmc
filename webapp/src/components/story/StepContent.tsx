@@ -41,14 +41,10 @@ function Source({ children }: { children: ReactNode }) {
 }
 
 /** Nomor langkah siklus dalam lingkaran kuning. */
-export function StepBadge({ n, small }: { n: number; small?: boolean }) {
+function StepBadge({ n }: { n: number }) {
   return (
     <span
-      className={
-        small
-          ? 'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-forest-deep bg-sun font-display text-xs font-semibold text-forest-deep'
-          : 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-forest-deep bg-sun font-display text-lg font-semibold text-forest-deep'
-      }
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-forest-deep bg-sun font-display text-lg font-semibold text-forest-deep"
       aria-hidden="true"
     >
       {n}
