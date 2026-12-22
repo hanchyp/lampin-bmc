@@ -197,7 +197,7 @@ export function AudienceSection() {
               title={<>Kenapa popok kain LAMPIN aman untuk kulit bayi</>}
               className="[&_h2]:text-[2rem] [&_h2]:sm:text-4xl [&_h2]:lg:text-[2.75rem]"
             />
-            <ol className="mt-8 space-y-4">
+            <ul className="mt-8 space-y-4">
               {POPOK_PARTS.map((part, i) => {
                 const Icon = PART_ICONS[i % PART_ICONS.length];
                 return (
@@ -205,11 +205,8 @@ export function AudienceSection() {
                     key={part.title}
                     className="flex items-start gap-4 rounded-[1.5rem] border-2 border-forest-deep/10 bg-paper p-5"
                   >
-                    <span className="relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest text-cream">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest text-cream">
                       <Icon className="h-6 w-6" aria-hidden="true" />
-                      <span className="absolute -right-1 -top-1 inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-forest-deep bg-sun font-display text-xs font-semibold text-forest-deep">
-                        {i + 1}
-                      </span>
                     </span>
                     <span>
                       <span className="block font-display text-lg font-semibold text-forest-deep">{part.title}</span>
@@ -218,7 +215,7 @@ export function AudienceSection() {
                   </li>
                 );
               })}
-            </ol>
+            </ul>
           </div>
         </div>
       </Container>
